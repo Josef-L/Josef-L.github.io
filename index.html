@@ -8,6 +8,21 @@
 <style>
 :root{--paper:#f7f5ed;--ink:#272b26;--green:#354b37;--muted:#636b60;--line:#c8cdbd;--link:#31583d}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 Georgia,'Times New Roman',serif}a{color:var(--link);text-underline-offset:3px}a:hover{color:#1e3224}a:focus-visible{outline:2px solid var(--green);outline-offset:4px}.wrap{max-width:940px;margin:0 auto;padding:0 38px}header{border-bottom:1px solid var(--line)}.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0}.brand{font:bold 19px/1.2 'Courier New',monospace;text-decoration:none;letter-spacing:.03em;color:var(--green)}nav{display:flex;gap:25px;flex-wrap:wrap}nav a{font:600 14px/1.5 system-ui,sans-serif;text-decoration:none}main{padding:42px 0 22px}.hero{display:grid;grid-template-columns:126px 1fr;gap:30px;align-items:start;padding-bottom:30px;border-bottom:1px solid var(--line)}.portrait{width:126px;height:auto;display:block;border:2px solid var(--green);image-rendering:pixelated;padding:3px}.eyebrow{font:600 12px/1.5 'Courier New',monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);margin:0 0 5px}h1{font-size:38px;line-height:1.15;margin:0 0 9px;letter-spacing:-.025em;color:var(--green)}.position{font-weight:bold;margin:0;color:var(--ink)}.affiliation{margin:3px 0 9px}.contact{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;font-size:15px}.section{padding:26px 0 24px;border-bottom:1px solid var(--line)}h2{font-size:25px;line-height:1.25;color:var(--green);margin:0 0 14px}h2:before{content:'';display:inline-block;width:8px;height:8px;background:var(--green);margin:0 11px 3px 0;box-shadow:3px 3px 0 #adb49f}p{margin:0 0 12px}.section p:last-child{margin-bottom:0}.category{font:600 12px/1.5 'Courier New',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:23px 0 7px}.paper{padding:0 0 15px}.paper h3{font-size:19px;line-height:1.4;color:var(--green);margin:0 0 4px}.coauthors{font-size:15px;font-style:italic;color:var(--muted);margin:0 0 5px}.paper p:last-child{font-size:16px}.cvlink{display:inline-block;border:1px solid var(--green);padding:7px 14px;text-decoration:none;font:600 14px/1.5 system-ui,sans-serif;box-shadow:2px 2px 0 #cbd0bf}.cvlink:hover{background:#e7ebde}footer{padding:22px 0 34px;color:var(--muted);font:12px/1.5 'Courier New',monospace;display:flex;justify-content:space-between;gap:12px}.pixelmark{letter-spacing:4px;color:var(--green)}@media(max-width:600px){.wrap{padding:0 20px}.nav{gap:14px;flex-wrap:wrap}nav{gap:18px}main{padding-top:28px}.hero{grid-template-columns:94px 1fr;gap:16px}.portrait{width:94px}h1{font-size:30px}.affiliation,.position{font-size:15px}.contact{gap:5px 12px;overflow-wrap:anywhere}body{font-size:16px}}
+
+/* Research entries: figure at left, paper details at right. */
+.paper{display:grid;grid-template-columns:172px minmax(0,1fr);gap:20px;align-items:start;padding:4px 0 20px;margin-bottom:15px;border-bottom:1px solid var(--line)}
+.paper:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.paper h3{margin:0 0 5px;font-size:19px;line-height:1.4}.paper h3 a{color:var(--link)}
+.paper .coauthors{margin:0 0 7px}.paper .summary{font-size:16px;margin:0;line-height:1.55}
+.paper .status{font:12px/1.5 system-ui,sans-serif;color:var(--muted);margin:0 0 7px}
+.figure-slot{position:relative;width:100%;aspect-ratio:4/3;border:1px solid var(--line);background:rgba(128,128,128,.045);display:grid;place-items:center;overflow:hidden}
+.figure-placeholder{font:12px/1.5 'Courier New',monospace;color:var(--muted);text-align:center;padding:10px}
+.figure-button{position:absolute;inset:0;width:100%;height:100%;padding:4px;border:0;background:#fff;cursor:zoom-in;display:block}
+.figure-button[hidden]{display:none}.figure-button img{display:block;width:100%;height:100%;object-fit:contain}.figure-button:focus-visible{outline:3px solid var(--link);outline-offset:-4px}
+.figure-dialog{max-width:min(94vw,1100px);max-height:94vh;padding:18px;border:1px solid var(--line);background:var(--paper);color:var(--ink);overflow:auto}.figure-dialog::backdrop{background:rgba(12,20,28,.8)}
+.figure-dialog img{display:block;max-width:100%;max-height:78vh;object-fit:contain;margin:auto}.figure-dialog .close{display:block;margin:0 0 12px auto;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink);padding:5px 12px;font:14px system-ui,sans-serif}.figure-dialog p{font-size:14px;text-align:center;margin:10px 0 0}
+@media(max-width:600px){.paper{grid-template-columns:104px minmax(0,1fr);gap:12px}.paper h3{font-size:17px}.paper .summary{font-size:15px}.figure-placeholder{font-size:10px;padding:4px}}
+@media(max-width:360px){.paper{grid-template-columns:1fr}.figure-slot{max-width:172px}}
 </style>
 </head>
 <body>
@@ -15,17 +30,77 @@
 <header><div class="nav"><a class="brand" href="#home">YUANSEN LI</a><nav aria-label="Main navigation"><a href="#home">Home</a><a href="#research">Research</a><a href="cv.pdf" target="_blank" rel="noopener">CV</a></nav></div></header>
 <main id="home">
 <section class="hero" aria-label="Profile">
-<img class="portrait" src="avatar.png" alt="Pixel-art portrait of Yuansen Li" width="142" height="159">
+<img class="portrait" src="avatar.png" alt="Portrait of Yuansen Li" width="142" height="159">
 <div><p class="eyebrow">Econometrics &amp; Spatial Economics</p><h1>Yuansen Li</h1><p class="position">Postdoctoral Research Associate</p><p class="affiliation">Department of Agricultural, Food, and Resource Economics<br>Michigan State University</p><p>Ph.D. in Agricultural Economics, Purdue University, 2025</p><div class="contact"><a href="mailto:liyuans1@msu.edu">liyuans1@msu.edu</a><a href="cv.pdf" target="_blank" rel="noopener">Curriculum Vitae</a><a href="https://github.com/Josef-L">GitHub</a></div></div>
 </section>
 <section class="section" id="about"><h2>About Me</h2><p>I am an applied economist and econometrician working on spatial questions in agricultural and environmental economics. My current research focuses on causal inference with remote sensing data, particularly on combining synthetic control methods with Wasserstein geometry to estimate treatment effects on random objects, such as distributions and spatial maps. My empirical applications include nighttime lights, deforestation monitoring policies, and agricultural production risk.</p></section>
 <section class="section" id="research"><h2>Research</h2>
-<!-- The headings below are descriptive placeholders. Replace them with your exact paper titles. To link a draft, use <a href="paper.pdf">Exact paper title</a> and upload the PDF. -->
-<div class="category">Job Market Paper</div><article class="paper"><h3>Synthetic control with satellite-specific measurement error</h3><p class="coauthors">with Russell Hillberry</p><p>Developing a synthetic control estimator that exploits measurements from multiple satellites while accounting for differences in their measurement error.</p></article>
-<div class="category">Working Papers</div><article class="paper"><h3>Genetically engineered corn and yield risk</h3><p class="coauthors">with Tor Tolhurst and Matthew Gammans</p><p>Using distributional synthetic controls to estimate counterfactual crop yield distributions and evaluate agricultural production risk.</p></article>
-<div class="category">Research in Progress</div><article class="paper"><h3>Synthetic Mapping</h3><p class="coauthors">Solo-authored</p><p>Developing methods based on Wasserstein geometry for spatial causal inference using disaggregated data, with an application to deforestation monitoring in the Brazilian Amazon.</p></article>
+<!-- Upload real research figures to the repository root with the filenames below. Upload jmp.pdf to enable the job market paper title link. -->
+<div class="category">Job Market Paper</div>
+<article class="paper">
+  <div class="figure-slot">
+    <span class="figure-placeholder">Figure<br>forthcoming</span>
+    <button class="figure-button" type="button" hidden aria-label="Enlarge figure: Applying Synthetic Control Methods to Concurrent Measures of Nighttime Lights"><img data-src="jmp.png" alt="Research figure for Applying Synthetic Control Methods to Concurrent Measures of Nighttime Lights"></button>
+  </div>
+  <div class="paper-info"><h3><a href="jmp.pdf" target="_blank" rel="noopener">Applying Synthetic Control Methods to Concurrent Measures of Nighttime Lights</a></h3>
+<p class="coauthors">with Russell H. Hillberry</p>
+<p class="summary">We develop a synthetic control method for causal inference using DMSP nighttime lights data. By treating measurements from overlapping satellites as separate outcomes, our method accounts for nonrandom measurement error and avoids intercalibration altogether. It can even construct counterfactual measurements for satellites that were not operating before treatment. We apply the method to the effects of the 2004 Indian Ocean tsunami and subsequent recovery efforts in Banda Aceh, Indonesia, and to regional favoritism in Barinas, Venezuela.</p>
+</div></article>
+<div class="category">Working Papers</div>
+<article class="paper">
+  <div class="figure-slot">
+    <span class="figure-placeholder">Figure<br>forthcoming</span>
+    <button class="figure-button" type="button" hidden aria-label="Enlarge figure: Counterfactual Outcome Distributions across Policy Regimes: The Effects of GMO Bans"><img data-src="gmo.png" alt="Research figure for Counterfactual Outcome Distributions across Policy Regimes: The Effects of GMO Bans"></button>
+  </div>
+  <div class="paper-info"><h3>Counterfactual Outcome Distributions across Policy Regimes: The Effects of GMO Bans</h3>
+<p class="coauthors">with Tor N. Tolhurst and Matthew Gammans</p>
+<p class="summary">Using distributional synthetic controls to estimate counterfactual crop yield distributions and evaluate agricultural production risk.</p>
+</div></article>
+<div class="category">Research in Progress</div>
+<article class="paper">
+  <div class="figure-slot">
+    <span class="figure-placeholder">Figure<br>forthcoming</span>
+    <button class="figure-button" type="button" hidden aria-label="Enlarge figure: Synthetic Maps"><img data-src="synthetic-maps.png" alt="Research figure for Synthetic Maps"></button>
+  </div>
+  <div class="paper-info"><h3>Synthetic Maps</h3>
+<p class="summary">Developing methods based on Wasserstein geometry for spatial causal inference using disaggregated data, with an application to deforestation monitoring in the Brazilian Amazon.</p>
+</div></article>
+<div class="category">Other Papers</div>
+<article class="paper">
+  <div class="figure-slot">
+    <span class="figure-placeholder">Figure<br>forthcoming</span>
+    <button class="figure-button" type="button" hidden aria-label="Enlarge figure: Spatial Vulnerability of the U.S. Meatpacking Industry"><img data-src="meatpacking.png" alt="Research figure for Spatial Vulnerability of the U.S. Meatpacking Industry"></button>
+  </div>
+  <div class="paper-info"><h3>Spatial Vulnerability of the U.S. Meatpacking Industry</h3>
+<p class="coauthors">with Ahmad Zia Wahdat and Jayson L. Lusk</p>
+<p class="status">Under review</p>
+</div></article>
 </section>
 </main>
 <footer><span>Yuansen Li &middot; December 2026</span><span class="pixelmark" aria-hidden="true">▪ ▪ ▪</span></footer>
 </div>
+
+<dialog class="figure-dialog" id="figure-dialog" aria-label="Enlarged research figure">
+  <button class="close" type="button">Close &times;</button>
+  <img alt=""><p></p>
+</dialog>
+<script>
+const dialog=document.getElementById('figure-dialog');
+const large=dialog.querySelector('img');
+let trigger=null;
+document.querySelectorAll('.figure-button').forEach(button=>{
+  const img=button.querySelector('img');
+  img.addEventListener('load',()=>{button.hidden=false;});
+  img.addEventListener('error',()=>{button.hidden=true;});
+  img.src=img.dataset.src;
+  button.addEventListener('click',()=>{
+    trigger=button; large.src=img.src; large.alt=img.alt;
+    dialog.querySelector('p').textContent=button.getAttribute('aria-label').replace('Enlarge figure: ','');
+    dialog.showModal();
+  });
+});
+dialog.querySelector('.close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+dialog.addEventListener('close',()=>{if(trigger)trigger.focus();});
+</script>
 </body></html>
