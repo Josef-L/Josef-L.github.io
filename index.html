@@ -91,6 +91,12 @@ h2{font-weight:600;font-size:26px;margin-bottom:17px}h2:before{display:none}
 footer{font-size:13px;letter-spacing:0}
 @media(max-width:600px){main{padding-top:28px}.nav{padding:18px 0}.hero{padding-bottom:25px}.section{padding:24px 0}.paper h3{font-size:19px}.paper .summary{font-size:15px}.prediction-label{font-size:13px}}
 
+
+.paper-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:14px}
+.paper-actions .additional-toggle,.paper-actions .paper-link{margin-top:0;display:inline-flex;align-items:center;gap:7px;color:var(--link);font:600 14px/1.5 'Source Sans 3',system-ui,sans-serif;text-decoration:none}
+.paper-actions .paper-link:hover,.paper-actions .additional-toggle:hover{text-decoration:underline}
+.paper-actions .paper-link:focus-visible{outline:2px solid var(--link);outline-offset:4px}
+.paper-link svg{width:15px;height:15px;flex:none}
 </style>
 </head>
 <body>
@@ -118,7 +124,8 @@ footer{font-size:13px;letter-spacing:0}
   <div class="paper-info"><h3><a href="jmp.pdf" target="_blank" rel="noopener">Applying Synthetic Control Methods to Concurrent Measures of Nighttime Lights</a></h3>
 <p class="coauthors">with Russell H. Hillberry</p>
 <p class="summary">We develop a synthetic control method for causal inference using DMSP nighttime lights data. By treating measurements from overlapping satellites as separate outcomes, our method accounts for nonrandom measurement error and avoids intercalibration altogether. It can even construct counterfactual measurements for satellites that were not operating before treatment. We apply the method to the effects of the 2004 Indian Ocean tsunami and subsequent recovery efforts in Banda Aceh, Indonesia, and to regional favoritism in Barinas, Venezuela.</p>
-<button type="button" class="additional-toggle" id="additional-toggle" aria-expanded="false" aria-controls="additional-figures"><span class="toggle-mark" aria-hidden="true">+</span>Additional Figures</button>
+<div class="paper-actions"><a class="paper-link" href="jmp.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Paper</a>
+<button type="button" class="additional-toggle" id="additional-toggle" aria-expanded="false" aria-controls="additional-figures"><span class="toggle-mark" aria-hidden="true">+</span>Additional Figures</button></div>
 </div>
 <section class="additional-panel" id="additional-figures" aria-label="Additional figures for the job market paper" hidden>
 <h4>The 2004 Indian Ocean Tsunami and Recovery in Banda Aceh, Indonesia</h4>
@@ -154,6 +161,7 @@ footer{font-size:13px;letter-spacing:0}
 <p class="coauthors">with Ahmad Zia Wahdat and Jayson L. Lusk</p>
 <p class="status">Under review</p>
 <p class="summary">We construct a county-level risk index to measure the vulnerability of the U.S. meatpacking industry to production shocks. The index combines potential output losses from input disruptions with measures of social vulnerability and community resilience. Using COVID-19 outbreaks as an application, we show that counties with higher risk experienced greater production losses. Our findings identify where investments in supply chain resilience may be most valuable.</p>
+<div class="paper-actions"><a class="paper-link" href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6112306" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Paper</a></div>
 </div></article>
 </section>
 </main>
